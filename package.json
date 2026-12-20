@@ -1,0 +1,12 @@
+{
+  "name": "finansovaya-fabrika",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Офлайн браузерная образовательная игра «Финансовая фабрика: от идеи до устойчивого бизнеса»",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/",
+    "start": "python3 -m http.server 8080 --bind 0.0.0.0"
+  }
+}
