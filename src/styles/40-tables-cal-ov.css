@@ -1,0 +1,491 @@
+/* 40-tables-cal-ov: таблицы, календарь платежей, обзор месяца, мастерская, новости и подсказки */
+
+.table-scroll-wrap,
+.simple-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: var(--surface);
+  margin: 0;
+}
+
+.simple-table th,
+.simple-table td {
+  padding: 9px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.simple-table thead th {
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.simple-table tbody tr:last-child th,
+.simple-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.simple-table th.num,
+.simple-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.compact-table {
+  font-size: 0.86rem;
+}
+
+.cal-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: 14px 16px;
+  background: var(--surface-3);
+  margin-bottom: 12px;
+}
+
+.cal-block-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.cal-col-head {
+  font-weight: 700;
+  color: var(--accent-hover);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.cal-in {
+  color: var(--ok);
+}
+
+.cal-out {
+  color: var(--err);
+}
+
+.cal-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.cal-label {
+  color: var(--text-2);
+}
+
+.cal-rel {
+  font-weight: 700;
+}
+
+.cal-empty {
+  color: var(--text-2);
+  font-style: italic;
+}
+
+/* Обзор месяца */
+.ov-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ov-main-col,
+.ov-side-col {
+  min-width: 0;
+}
+
+.four-kpi-grid,
+.result-kpi-grid,
+.summary-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Карточка-контейнер на «Обзоре месяца» — обычный блок: сеткой является вложенный .four-kpi-grid,
+   чтобы карточка цели и кнопка «Составить план» не становились колонками сетки и не растягивались на высоту плиток. */
+.kpi-grid-card {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.kpi-box,
+.rk-card,
+.sum-kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-m);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.kpi-box.kpi-reserve,
+.rk-card.kpi-reserve {
+  border-top-color: var(--decor-gold);
+}
+
+.kpi-box.is-risky,
+.kpi-box.is-deficit {
+  border-top-color: var(--err);
+  background: #FFF9F8;
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.kpi-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.goal-box {
+  background: var(--accent-soft);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-m);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.goal-kicker {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 800;
+  color: var(--accent-hover);
+  margin-bottom: 4px;
+}
+
+.goal-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.goal-now-event {
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.news-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--decor-gold);
+  border-radius: var(--radius-m);
+  padding: 14px 16px;
+}
+
+.news-item-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.news-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.news-desc {
+  font-size: 0.94rem;
+  margin-bottom: 6px;
+}
+
+.news-tag {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.news-duration {
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.news-magnitude {
+  font-weight: 700;
+  color: var(--accent-hover);
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.news-options-preview {
+  background: var(--surface-2);
+  border-radius: var(--radius-s);
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  margin-top: 8px;
+}
+
+.news-noreact {
+  font-size: 0.84rem;
+  color: var(--text-2);
+  margin-top: 6px;
+}
+
+.kv-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kv-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #EDF0EE;
+  font-size: 0.88rem;
+}
+
+.kv-list li:last-child {
+  border-bottom: none;
+}
+
+.kv-list span {
+  color: var(--text-2);
+}
+
+.compact-kv li {
+  font-size: 0.85rem;
+}
+
+.ws-figure {
+  margin: 0 0 10px;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.ws-figure .ws-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure-caption {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-2);
+  text-align: center;
+  padding: 8px 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.ws-compact {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fact-banner {
+  background: var(--accent-soft);
+  border: 1px solid #BFD8CE;
+  border-radius: var(--radius-m);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.fact-banner-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Подсказки обучения */
+.tut-hint-card {
+  background: #FFFDF7;
+  border: 1.5px solid #EAD9AD;
+  border-left: 5px solid var(--decor-gold);
+  border-radius: var(--radius-m);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.tut-hint-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tut-hint-head-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tut-hint-title {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.tut-hint-badge {
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.tut-hint-text {
+  font-size: 0.94rem;
+  margin-bottom: 6px;
+}
+
+.tut-hint-collapsed {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius-s);
+  font-size: 0.88rem;
+}
+
+@media (min-width: 780px) and (max-width: 1259px) {
+  .ov-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* На телефоне (<= 760px) подготовленные таблицы перестраиваются в карточки, а не горизонтальный скролл (ТЗ 13.7/11) */
+@media (max-width: 760px) {
+  .table-scroll-wrap:has(> table.simple-table.table-cards),
+  .simple-table-wrap:has(> table.simple-table.table-cards) {
+    border: none;
+    overflow-x: visible;
+    background: transparent;
+  }
+
+  table.simple-table.table-cards,
+  table.simple-table.table-cards tbody {
+    display: block;
+    width: 100%;
+    background: transparent;
+  }
+
+  table.simple-table.table-cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  table.simple-table.table-cards tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  table.simple-table.table-cards tbody tr:last-child {
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  table.simple-table.table-cards tr > th[scope="row"],
+  table.simple-table.table-cards td:first-child {
+    display: block;
+    width: 100%;
+    padding: 10px 12px 6px;
+    background: var(--surface-2);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.simple-table.table-cards tr > td:first-child::before {
+    content: none;
+  }
+
+  table.simple-table.table-cards tr > td:not(:first-child),
+  table.simple-table.table-cards tr > th:not([scope="row"]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    width: 100%;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+
+  table.simple-table.table-cards tr > td:not(:first-child)::before,
+  table.simple-table.table-cards tr > th:not([scope="row"])::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-2);
+    text-align: left;
+    flex: 0 1 55%;
+  }
+
+  table.simple-table.table-cards tr:last-child > *:last-child {
+    border-bottom: none;
+  }
+}
